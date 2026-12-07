@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waveforms-signal-analyzer"
+version = "0.1.0"
+description = "Measure frequency, amplitude, RMS, duty cycle and rise time from oscilloscope CSV exports (e.g. Digilent WaveForms)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Andreea Costin" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+signal-analyzer = "signal_analyzer.cli:main"
+
+[tool.setuptools]
+packages = ["signal_analyzer"]
